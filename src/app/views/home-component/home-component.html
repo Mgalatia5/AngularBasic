@@ -1,0 +1,120 @@
+<div class="container my-5">
+  <table class="table border">
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">Username</th>
+        <th scope="col">Email</th>
+        <th scope="col">Mobile</th>
+        <th scope="col">Action <button class="btn btn-primary fw-bold badge" (click)="addNewUser()">Add New</button></th>
+      </tr>
+    </thead>
+    <tbody *ngFor="let user of users">
+      <tr>
+        <td scope="row">{{user.id}}</td>
+        <td>{{user.username}}</td>
+        <td>{{user.email}}</td>
+        <td>{{user.phone}}</td>
+        <th>
+          <button class="mx-2 btn btn-info"
+            (click)="viewUser(user)">view</button>
+          <button class="mx-2 btn btn-warning"
+            (click)="editUser(user)">edit</button>
+          <button class="mx-2 btn btn-danger"
+            (click)="deleteUser(user)">Delete</button>
+        </th>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<!-- VIEW USER MODAL -->
+<div class="modal fade" id="viewuserModal" data-bs-backdrop="static"
+  data-bs-keyboard="false" tabindex="-1" aria-labelledby="viewuserModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="viewuserModalLabel">User Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"
+          aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <ul class="list-unstyled">
+          <li>
+            <ul class="d-flex list-unstyled">
+              <li class="mx-3">Username </li>
+              <li class="mx-3">{{selectedUser?.username}}</li>
+            </ul>
+          </li>
+
+          <li>
+            <ul class="d-flex list-unstyled">
+              <li class="mx-3">Phone Number </li>
+              <li class="mx-3">{{selectedUser?.phone}}</li>
+            </ul>
+          </li>
+
+          <li>
+            <ul class="d-flex list-unstyled">
+              <li class="mx-3">Email Address </li>
+              <li class="mx-3">{{selectedUser?.email}}</li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary"
+          data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- VIEW USER MODAL END -->
+
+<!-- User add / update modal -->
+
+<div class="modal fade" id="userInputModal" tabindex="-1"
+  aria-labelledby="userInputModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="userInputModalLabel">New message</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"
+          aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form #userForm="ngForm">
+          <input type="hidden" name="id" ngModel="{{selectedUser?.id}}">
+          <div class="mb-3">
+            <label for="recipient-name" class="col-form-label">Username:</label>
+            <input type="text" class="form-control" required
+              ngModel="{{selectedUser?.username}}" name="username"
+              id="recipient-name">
+          </div>
+          <div class="mb-3">
+            <label for="message-text" class="col-form-label">Email:</label>
+            <input type="email" ngModel="{{selectedUser?.email}}" name="email"
+              class="form-control" required id="recipient-name">
+          </div>
+
+          <div class="mb-3">
+            <label for="message-text" class="col-form-label">Phone:</label>
+            <input type="text" ngModel="{{selectedUser?.phone}}" name="phone"
+              class="form-control" required id="recipient-name">
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary"
+              data-bs-dismiss="modal">Close</button>
+            <button type="submit" [disabled]="userForm.invalid" (click)="updateUser(userForm.value)"
+              class="btn btn-primary">Update</button>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer"></div>
+    </div>
+  </div>
+</div>
+<!-- end user update / add modal -->
