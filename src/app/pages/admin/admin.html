@@ -1,0 +1,28 @@
+<div class="container mt-5">
+  <h5>Admin Page</h5>
+  <p >{{ error }}</p>
+  <p *ngIf="error" class="text-danger">{{ error }}</p>
+
+
+  <table class="table border table-striped table-hover">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Full Names</th>
+      <th scope="col">Email Address</th>
+      <th scope="col">Mobile Number</th>
+      <th scope="col">Username</th>
+    </tr>
+  </thead>
+  <tbody *ngFor="let user of users">
+    <tr>
+      <th scope="row">1</th>
+      <td>{{user.name}}</td>
+      <td>{{user.email}}</td>
+      <td>{{user.phone}}</td>
+      <td>{{user.username}}</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+

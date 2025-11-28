@@ -57,3 +57,13 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+
+
+## KUMBUKA
+Remove any @NgModule app module references if you switch to bootstrapApplication.
+
+
+## Remove any duplicate router module imports
+
+If you kept an AppModule anywhere (NgModule), remove it or ensure you don’t call both provideRouter and RouterModule.forRoot(...). Pick the standalone bootstrap approach above.
