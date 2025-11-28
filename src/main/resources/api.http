@@ -1,0 +1,62 @@
+### GET request to example server
+GET https://examples.http-client.intellij.net/get
+    ?generated-in=IntelliJ IDEA
+
+###
+
+
+### Send POST request with json body
+http POST :8080/home
+{
+  "message": "This is post test"
+}
+
+
+### ==============LOGIN API==================
+curl -X POST http://localhost:8080/home \
+    -H "Content-Type: application/json" \
+    -d '{
+        "message": "This is post test",
+    }'
+
+http GET http://localhost:8080/api/v1/user
+
+http POST http://localhost:8080/api/v1/user \
+    email="mgalatia@gmail.com" \
+    name="Dominic" \
+    username="magalatia" \
+    phone="0786879878" \
+    website="http://localhost:4200"
+
+http POST http://localhost:8080/api/v1/user \
+    password="secret123" \
+    age:=30
+
+http POST http://localhost:8080/api/auth/signin \
+    password="admin123" \
+    username="admin@gmail.com"
+
+http POST http://localhost:8080/api/auth/signin \
+    password="user123" \
+    username="user@gmail.com"
+
+
+
+###
+curl -X GET http://localhost:8080/api/user/dashboard \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBnbWFpbC5jb20iLCJpYXQiOjE3NjQyMjc2NDgsImV4cCI6MTc2NDIzMTI0OH0.wjplhbh5qfII462HytnwVerXOcdqHWfI4X26p4Xjkpg"
+
+###
+
+GET http://localhost:8080/api/admin/dashboard \
+Authorization: "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBnbWFpbC5jb20iLCJpYXQiOjE3NjM5MzQ2MDksImV4cCI6MTc2MzkzNDY0NX0.kDWtkoZbKTK7qiqBfGurOOgXzbXPLT6nEZtEoYH42WE"
+
+###
+
+GET http://localhost:8080/logout \
+Authorization: "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBnbWFpbC5jb20iLCJpYXQiOjE3NjQyMjUwMjUsImV4cCI6MTc2NDIyODYyNX0.TVdx9LNXDi8GeBQGa6i14hxkhrxHKw2bT8902ehN7hc"
+
+
+###
+curl -X GET http://localhost:8080/logout \
+-H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBnbWFpbC5jb20iLCJpYXQiOjE3NjQyMjc2NDgsImV4cCI6MTc2NDIzMTI0OH0.wjplhbh5qfII462HytnwVerXOcdqHWfI4X26p4Xjkpg"
