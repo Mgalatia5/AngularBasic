@@ -1,14 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { UserService } from '../../service/user-service';
 import { User } from '../../model/User';
-import { NgForOf } from '@angular/common';
+import { NgForOf, NgIf } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ButtonModal } from '../../utils/button-modal';
 
 @Component({
   standalone: true,
   selector: 'app-home-component',
-  imports: [NgForOf, FormsModule],
+  imports: [NgForOf, FormsModule, NgIf],
   templateUrl: './home-component.html',
   styleUrl: './home-component.css',
 })

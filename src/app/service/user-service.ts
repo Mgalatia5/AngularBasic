@@ -9,7 +9,8 @@ import { catchError, Observable } from 'rxjs';
 export class UserService {
   constructor(private http: HttpClient) {}
 
-  private apiUrl = 'https://fakestoreapi.com/users';
+  private apiUrl = 'http://localhost:8080/api/admin/getusers';
+  // private apiUrl = 'https://fakestoreapi.com/users';
 
   getUsers(): Observable<User[]> {
     // Logic to get users
