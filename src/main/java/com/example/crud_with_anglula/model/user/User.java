@@ -1,5 +1,6 @@
 package com.example.crud_with_anglula.model.user;
 
+import com.example.crud_with_anglula.model.refresh_token.RefreshToken;
 import com.example.crud_with_anglula.model.role.Role;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -8,7 +9,9 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -28,6 +31,9 @@ public class User implements Serializable {
     private String website;
     private String username;
     private String password;
+
+//    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+//    private List<RefreshToken> refreshTokens = new ArrayList<>();
 
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(name = "user_roles",

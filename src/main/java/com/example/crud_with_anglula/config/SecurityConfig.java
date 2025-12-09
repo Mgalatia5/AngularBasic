@@ -4,6 +4,7 @@ package com.example.crud_with_anglula.config;
 import com.example.crud_with_anglula.jwt.JwtUtils;
 import com.example.crud_with_anglula.model.user.UserDetailsServiceImpl;
 import org.springframework.context.annotation.*;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.authentication.configuration.*;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -15,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 
 @Configuration
+@EnableMethodSecurity
 public class SecurityConfig {
 
     @Autowired
@@ -47,6 +49,7 @@ public class SecurityConfig {
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
                 .authorizeHttpRequests(auth -> auth
+                                .requestMatchers("/api/auth/refresh-token").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
 //                        .requestMatchers("/api/admin/getusers").permitAll()
                         .requestMatchers("/logout").permitAll()

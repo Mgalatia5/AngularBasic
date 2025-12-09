@@ -23,11 +23,11 @@ public class CrudWithAnglulaApplication {
 //    @Bean
 //    CommandLineRunner run(RoleRepository roleRepo, UserRepository userRepo, BCryptPasswordEncoder encoder) {
 //        return args -> {
-//            if (roleRepo.findByName("ROLE_ADMIN").isEmpty()) {
-//                roleRepo.save(new Role("ROLE_ADMIN"));
+//            if (roleRepo.findByName("ADMIN").isEmpty()) {
+//                roleRepo.save(new Role("ADMIN"));
 //            }
 //            if (roleRepo.findByName("ROLE_USER").isEmpty()) {
-//                roleRepo.save(new Role("ROLE_USER"));
+//                roleRepo.save(new Role("USER"));
 //            }
 //
 //            if (userRepo.findByUsername("admin").isEmpty()) {
@@ -37,7 +37,7 @@ public class CrudWithAnglulaApplication {
 //                admin.setUsername("admin@gmail.com");
 //                admin.setEmail("admin@gmail.com");
 //                admin.setPassword(encoder.encode("admin123"));
-//                admin.setRoles(Set.of(roleRepo.findByName("ROLE_ADMIN").get(), roleRepo.findByName("ROLE_USER").get()));
+//                admin.setRoles(Set.of(roleRepo.findByName("ADMIN").get(), roleRepo.findByName("USER").get()));
 //                userRepo.save(admin);
 //            }
 //
@@ -48,7 +48,7 @@ public class CrudWithAnglulaApplication {
 //                user.setUsername("user@gmail.com");
 //                user.setEmail("user@gmail.com");
 //                user.setPassword(encoder.encode("user123"));
-//                user.setRoles(Set.of(roleRepo.findByName("ROLE_USER").get()));
+//                user.setRoles(Set.of(roleRepo.findByName("USER").get()));
 //                userRepo.save(user);
 //            }
 //        };

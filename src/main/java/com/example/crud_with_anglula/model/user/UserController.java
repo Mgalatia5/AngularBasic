@@ -23,6 +23,7 @@ public class UserController {
         return ResponseEntity.ok(userService.createUser(user));
     }
 
+    @PreAuthorize("hasAuthority('CAN_VIEW_USERS')")
     @GetMapping
     public ResponseEntity<List<User>> findAll() {
         return ResponseEntity.ok(userService.findAll());
@@ -41,7 +42,7 @@ public class UserController {
 
     @PreAuthorize("hasAuthority('ASSIGN_LOAD')")
     @PostMapping("/assign-load")
-    public String assignLoad(String  req) {
+    public String assignLoad(@RequestBody String  req) {
         return "Load assigned : "+req;
     }
 

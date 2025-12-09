@@ -28,4 +28,5 @@ spring:
 
 app:
   jwtSecret: verySecretJwtKeyChangeMeToAStrongOne
-  jwtExpirationMs: 3600000  # 1 hour
+  jwtExpirationMs: 900000        # 15 mins
+  jwtRefreshExpirationMs: 2592000000  # 30 days

@@ -36,6 +36,8 @@ http POST http://localhost:8080/api/auth/signin \
     password="admin123" \
     username="admin@gmail.com"
 
+
+
 http POST http://localhost:8080/api/auth/signin \
     password="user123" \
     username="user@gmail.com"

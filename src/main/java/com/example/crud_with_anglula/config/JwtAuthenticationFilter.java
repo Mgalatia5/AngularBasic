@@ -3,6 +3,8 @@ package com.example.crud_with_anglula.config;
 
 import com.example.crud_with_anglula.jwt.JwtUtils;
 import com.example.crud_with_anglula.model.user.UserDetailsServiceImpl;
+import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.*;
@@ -27,32 +29,54 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
                                     FilterChain filterChain)
-            throws ServletException, IOException {
+            throws ServletException, IOException, JwtException {
 
-        String authHeader = request.getHeader("Authorization");
-        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+        try {
+//            String path = request.getServletPath();
+
+            //  Skip JWT validation for refresh-token and login endpoints
+//            if (path.equals("/api/auth/refresh-token") || path.equals("/api/auth/login")) {
+//                filterChain.doFilter(request, response);
+//                return;
+//            }
+
+
+            String token = parseJwt(request);
+
+            if (token != null) {
+
+                // Validate token (throws ExpiredJwtException if expired)
+                jwtUtils.validateJwtToken(token);
+
+                // Extract username
+                String username = jwtUtils.extractUsername(token);
+
+                // Set authentication
+                if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+                    UserDetails userDetails = userDetailsService.loadUserByUsername(username);
+
+                    UsernamePasswordAuthenticationToken authentication =
+                            new UsernamePasswordAuthenticationToken(
+                                    userDetails,
+                                    null,
+                                    userDetails.getAuthorities()
+                            );
+
+                    SecurityContextHolder.getContext().setAuthentication(authentication);
+                }
+            }
+
             filterChain.doFilter(request, response);
-            return;
+
+        } catch (ExpiredJwtException ex) {
+            throw ex; // Let ControllerAdvice handle it
+
+        } catch (JwtException ex) {
+            throw ex; // Invalid signature / malformed token
+
+        } catch (Exception ex) {
+            throw new ServletException(ex);
         }
-
-        String jwt = authHeader.substring(7);
-        String email = jwtUtils.extractUsername(jwt);
-
-        if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-
-            UserDetails userDetails = userDetailsService.loadUserByUsername(email);
-
-            UsernamePasswordAuthenticationToken authToken =
-                    new UsernamePasswordAuthenticationToken(
-                            userDetails,
-                            null,
-                            userDetails.getAuthorities()
-                    );
-
-            SecurityContextHolder.getContext().setAuthentication(authToken);
-        }
-
-        filterChain.doFilter(request, response);
     }
 
     private String parseJwt(HttpServletRequest request) {
@@ -63,4 +87,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         return null;
     }
 }
+
+
+
+
+
 

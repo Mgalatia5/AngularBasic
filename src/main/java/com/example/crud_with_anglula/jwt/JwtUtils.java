@@ -15,15 +15,12 @@ import java.util.Map;
 
 @Component
 public class JwtUtils {
+
     @Value("${app.jwtSecret}")
     private String jwtSecret;
 
     @Value("${app.jwtExpirationMs}")
-    private int jwtExpirationMs;
-
-    private Key key() {
-        return Keys.hmacShaKeyFor(jwtSecret.getBytes());
-    }
+    private long jwtExpirationMs;
 
     private Key getSigningKey() {
         return Keys.hmacShaKeyFor(jwtSecret.getBytes());
@@ -32,11 +29,11 @@ public class JwtUtils {
     public String generateToken(UserDetails userDetails) {
 
         Map<String, Object> claims = new HashMap<>();
-
-        claims.put("authorities", userDetails.getAuthorities()
-                .stream()
-                .map(GrantedAuthority::getAuthority)
-                .toList()
+        claims.put("authorities",
+                userDetails.getAuthorities()
+                        .stream()
+                        .map(GrantedAuthority::getAuthority)
+                        .toList()
         );
 
         return Jwts.builder()
@@ -48,23 +45,23 @@ public class JwtUtils {
                 .compact();
     }
 
-    public String extractUsername(String token) {
+    // For both extractUsername + validation
+    public Claims parseClaims(String token) throws JwtException {
         return Jwts.parserBuilder()
                 .setSigningKey(getSigningKey())
                 .build()
                 .parseClaimsJws(token)
-                .getBody()
-                .getSubject();
+                .getBody();
     }
 
-    public boolean validateJwtToken(String authToken) {
-        try {
-            Jwts.parserBuilder().setSigningKey(key()).build().parseClaimsJws(authToken);
-            return true;
-        } catch (JwtException e) {
-            // log
-        }
-        return false;
+    public String extractUsername(String token) throws JwtException {
+        return parseClaims(token).getSubject();
+    }
+
+    public boolean validateJwtToken(String token) throws JwtException {
+        parseClaims(token); // full validation
+        return true;
     }
 }
+
 
