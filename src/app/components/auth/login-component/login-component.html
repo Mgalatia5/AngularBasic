@@ -1,0 +1,65 @@
+<!-- login.component.html -->
+<!-- Clean, accessible, responsive login form with modern Angular syntax -->
+<div class="login-container">
+  <div class="login-card">
+    <h1>Sign In</h1>
+    <p class="subtitle">Welcome back! Please login to your account.</p>
+
+    <form (ngSubmit)="onSubmit()" (input)="onInputChange()">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          [(ngModel)]="username"
+          name="username"
+          placeholder="Enter your username"
+          required
+          autocomplete="username"
+          [disabled]="loading()"
+          autofocus
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          placeholder="Enter your password"
+          required
+          autocomplete="current-password"
+          [disabled]="loading()"
+        />
+      </div>
+
+      @if (error()) {
+        <div class="error-message" role="alert">
+          {{ error() }}
+        </div>
+      }
+
+      <button
+        type="submit"
+        class="btn-primary"
+        [disabled]="loading()"
+      >
+        @if (loading()) {
+          <span class="spinner"></span> Signing in...
+        } @else {
+          Sign In
+        }
+      </button>
+    </form>
+
+    <div class="footer">
+      <p>Demo credentials (if using test backend):</p>
+      <small>
+        User: <strong>user</strong> | Pass: <strong>pass</strong><br>
+        Admin: <strong>admin</strong> | Pass: <strong>admin123</strong>
+      </small>
+    </div>
+  </div>
+</div>

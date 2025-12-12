@@ -1,0 +1,8 @@
+<h1>Welcome to Dashboard</h1>
+@if (data()) {
+<pre>{{ data() }}</pre>
+}
+@if (hasCreatePermission()) {
+<button>Create User</button> <!-- Example: Permission-based UI -->
+}
+<button (click)="logout()">Logout</button>
